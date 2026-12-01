@@ -8,3 +8,7 @@ export interface VoiceNote {
     createdAt: string; 
     duration: number; // Duration in seconds 
     }
+
+//2. Define the initial state type and value
+ interface AudioState { notes: VoiceNote[]; 
+    }
