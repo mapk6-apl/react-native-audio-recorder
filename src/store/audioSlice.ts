@@ -30,5 +30,20 @@ export const audioSlice = createSlice({
     deleteNote: (state, action: PayloadAction<string>) => {
       state.notes = state.notes.filter((note) => note.id !== action.payload);
     },
+
+    // Rename a note by finding its ID and updating its title
+    renameNote: (
+      state,
+      action: PayloadAction<{ id: string; newTitle: string }>
+    ) => {
+      const note = state.notes.find((n) => n.id === action.payload.id);
+      if (note) {
+        note.title = action.payload.newTitle;
+      }
+    },
+    // Set notes array (used when loading from persistent storage)
+    setNotes: (state, action: PayloadAction<VoiceNote[]>) => {
+      state.notes = action.payload;
+    },
   },
 });
