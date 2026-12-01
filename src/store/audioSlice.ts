@@ -12,3 +12,23 @@ export interface VoiceNote {
 //2. Define the initial state type and value
  interface AudioState { notes: VoiceNote[]; 
     }
+
+    const initialState: AudioState = {
+  notes: [],
+};
+
+// 3. Create the Redux slice (Lesson 6 pattern)
+export const audioSlice = createSlice({
+  name: 'audio',
+  initialState,
+  reducers: {
+    // Add a new recorded note to the top of the list
+    addNote: (state, action: PayloadAction<VoiceNote>) => {
+      state.notes.unshift(action.payload);
+    },
+    // Delete a note by matching its ID
+    deleteNote: (state, action: PayloadAction<string>) => {
+      state.notes = state.notes.filter((note) => note.id !== action.payload);
+    },
+  },
+});
