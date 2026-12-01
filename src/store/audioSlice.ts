@@ -47,3 +47,10 @@ export const audioSlice = createSlice({
     },
   },
 });
+
+// Export the action creators for use with useDispatch
+export const { addNote, deleteNote, renameNote, setNotes } = audioSlice.actions;
+
+// Export the reducer to configure the store
+export default audioSlice.reducer;
+
